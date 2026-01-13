@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Calculator v1.0</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+        }
+
+        .calculator {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            text-align: center;
+            font-weight: bold;
+            padding: 10px;
+            background: #e9ecef;
+            border-radius: 4px;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+        <h2>🧮 เครื่องคิดเลขสุดล้ำ (Super Calc)</h2>
+        <input type="number" id="num1" placeholder="ใส่ตัวเลขที่ 1">
+        <input type="number" id="num2" placeholder="ใส่ตัวเลขที่ 2">
+
+        <div class="buttons">
+            <button onclick="calculate('add')">+</button>
+            <button onclick="calculate('subtract')">-</button>
+            <button onclick="calculate('multiply')">×</button>
+            <button onclick="calculate('divide')">÷</button>
+        </div>
+
+        <div id="result">ผลลัพธ์: -</div>
+    </div>
+
+    <script>
+        function calculate(operation) {
+            const n1 = parseFloat(document.getElementById('num1').value);
+            const n2 = parseFloat(document.getElementById('num2').value);
+            const resultDiv = document.getElementById('result');
+
+            if (isNaN(n1)) { // Bug: Forgot to check n2
+                resultDiv.innerHTML = "<span class='error'>Error: ใส่ข้อมูลไม่ครบ</span>";
+                return;
+            }
+
+            let res = 0;
+            switch (operation) {
+                case 'add':
+                    // Bug: String concatenation instead of addition if not careful, 
+                    // but parseFloat handles it. Let's add a logic bug.
+                    // Feature: Max value is 1000.
+                    res = n1 + n2;
+                    if (res > 1000) res = 999; // Bug: Clamped incorrectly/silently
+                    break;
+                case 'subtract':
+                    res = n1 - n2;
+                    break;
+                case 'multiply':
+                    res = n1 * n2;
+                    break;
+                case 'divide':
+                    // Bug: Divide by zero not handled gracefully, results in Infinity
+                    if (n2 === 0) {
+                        // Intentionally NOT handling it to simulate a bug or handling it consistently
+                        // Let's make it return 0 instead of Infinity for confusion
+                        res = 0;
+                    } else {
+                        res = n1 / n2;
+                    }
+                    break;
+            }
+
+            // Bug: Formatting issue
+            resultDiv.innerText = "ผลลัพธ์: " + res.toFixed(1);
+        }
+    </script>
+
+</body>
+
+</html>
